@@ -1776,7 +1776,7 @@ namespace Web_Turismo_Triunvirato.Controllers
         {
             if (ModelState.IsValid && imageFile != null && imageFile.Length > 0)
             {
-                var uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "/img/");
+                var uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "img");
                 var uniqueFileName = Guid.NewGuid().ToString() + "_" + imageFile.FileName;
                 var filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
