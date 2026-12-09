@@ -1825,7 +1825,7 @@ namespace Web_Turismo_Triunvirato.Controllers
             }
 
             // Lógica para guardar la imagen
-            var uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "/img/");
+            var uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "img");
 
             // Asegúrate de que la carpeta de destino exista
             if (!Directory.Exists(uploadsFolder))
