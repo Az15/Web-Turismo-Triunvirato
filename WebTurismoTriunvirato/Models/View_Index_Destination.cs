@@ -10,8 +10,8 @@ namespace Web_Turismo_Triunvirato.Models
     [Table("view_destination", Schema = "dbo")]
     public class View_Index_Destination
     {
-        public int Id { get; set; } // ¿Está el SP devolviendo una columna 'Id'?
-
+        public int Id { get; set; } // Â¿EstÃ¡ el SP devolviendo una columna 'Id'?
+        [NotMapped]
         public int entidad { get; set; }
 
 
@@ -35,7 +35,7 @@ namespace Web_Turismo_Triunvirato.Models
         //[DisplayName("Oferta")]
         public bool IsHotWeek { get; set; }
 
-        public string TripType { get; set; } // Asegúrate de que esta columna esté en el SP si es un campo nuevo
+        public string TripType { get; set; } // AsegÃºrate de que esta columna estÃ© en el SP si es un campo nuevo
 
 
         [BindNever]
