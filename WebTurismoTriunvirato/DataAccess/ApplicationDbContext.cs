@@ -160,6 +160,8 @@ namespace Web_Turismo_Triunvirato.DataAccess
 
                 // Agregar parámetros
                 command.Parameters.Add(new MySqlParameter("p_id", promotionFlight.Id > 0 ? (object)promotionFlight.Id : DBNull.Value));
+                // Agregar justo después de p_id (o donde corresponda en el SP)
+                command.Parameters.Add(new MySqlParameter("p_entidad", promotionFlight.entidad));
                 command.Parameters.Add(new MySqlParameter("p_servicetype", serviceType));
                 command.Parameters.Add(new MySqlParameter("p_description", (object)promotionFlight.Description ?? DBNull.Value));
                 command.Parameters.Add(new MySqlParameter("p_whatsapp_id", promotionFlight.Whatsapp_Id));
@@ -221,6 +223,8 @@ namespace Web_Turismo_Triunvirato.DataAccess
                     command.CommandText = "CALL SetActivePromotionHotels(@p_id, @p_servicetype, @p_description, @p_whatsapp_Id, @p_destinationname, @p_hotelname, @p_imageurl, @p_ishotweek, @p_originalprice, @p_offerprice, @p_discountpercentage, @p_startdate, @p_enddate, @p_stars , @p_isactive, @p_typeexecuted)";
 
                     command.Parameters.Add(new MySqlParameter("p_id", promotion.Id > 0 ? (object)promotion.Id : DBNull.Value));
+                     // Agregar justo después de p_id (o donde corresponda en el SP)
+                    command.Parameters.Add(new MySqlParameter("p_entidad", promotionFlight.entidad));
                     command.Parameters.Add(new MySqlParameter("p_servicetype", serviceType));
                     command.Parameters.Add(new MySqlParameter("p_description", promotion.Description));
                     command.Parameters.Add(new MySqlParameter("p_whatsapp_Id", promotion.Whatsapp_Id));
@@ -301,6 +305,8 @@ namespace Web_Turismo_Triunvirato.DataAccess
 
                     // Agregamos los parámetros uno por uno (necesario para este enfoque)
                     command.Parameters.Add(new MySqlParameter("p_id", promotion.Id > 0 ? (object)promotion.Id : DBNull.Value));
+                                         // Agregar justo después de p_id (o donde corresponda en el SP)
+                    command.Parameters.Add(new MySqlParameter("p_entidad", promotionFlight.entidad));
                     command.Parameters.Add(new MySqlParameter("p_servicetype", serviceType));
                     command.Parameters.Add(new MySqlParameter("p_description", promotion.Description ?? (object)DBNull.Value));
                     command.Parameters.Add(new MySqlParameter("p_whatsapp_id", promotion.Whatsapp_Id > 0 ? (object)promotion.Whatsapp_Id : DBNull.Value));
@@ -387,6 +393,8 @@ namespace Web_Turismo_Triunvirato.DataAccess
                 command.CommandText = "CALL SetActivePromotionPackages(@p_id, @p_servicetype, @p_packagetype, @p_description, @p_whatsapp_id, @p_companyname, @p_destinationname, @p_originname, @p_imageurl, @p_ishotweek, @p_originalprice, @p_offerprice, @p_discountpercentage, @p_startdate, @p_enddate, @p_hotelname, @p_isactive, @p_typeexecuted)";
 
                 command.Parameters.Add(new MySqlParameter("p_id", promotion.Id > 0 ? (object)promotion.Id : DBNull.Value));
+                                         // Agregar justo después de p_id (o donde corresponda en el SP)
+                    command.Parameters.Add(new MySqlParameter("p_entidad", promotionFlight.entidad));
                 command.Parameters.Add(new MySqlParameter("p_servicetype", serviceType));
                 command.Parameters.Add(new MySqlParameter("p_packagetype", promotion.PackageType));
                 command.Parameters.Add(new MySqlParameter("p_description", promotion.Description));
