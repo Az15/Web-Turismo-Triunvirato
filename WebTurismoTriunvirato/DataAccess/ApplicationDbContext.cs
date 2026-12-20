@@ -508,9 +508,10 @@ namespace Web_Turismo_Triunvirato.DataAccess
                 using (var command = connection.CreateCommand())
                 {
                     // Nota: Agregué @p_isactive al final por si tu SP lo requiere
-                    command.CommandText = "CALL SetActivePromotionActivities(@p_id, @p_title, @p_description, @p_whatsapp_id, @p_location, @p_imageurl, @p_typeexecuted, @p_isactive)";
+                    command.CommandText = "CALL SetActivePromotionActivities(@p_id, @p_entidad, @p_title, @p_description, @p_whatsapp_id, @p_location, @p_imageurl, @p_typeexecuted, @p_isactive)";
 
                     command.Parameters.Add(new MySqlParameter("p_id", activity.Id > 0 ? (object)activity.Id : DBNull.Value));
+                    command.Parameters.Add(new MySqlParameter("p_entidad", promotionFlight.entidad));
                     command.Parameters.Add(new MySqlParameter("p_title", activity.Title ?? (object)DBNull.Value));
                     command.Parameters.Add(new MySqlParameter("p_description", activity.Description ?? (object)DBNull.Value));
                     command.Parameters.Add(new MySqlParameter("p_whatsapp_id", activity.Whatsapp_Id));
