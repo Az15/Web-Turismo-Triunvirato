@@ -220,7 +220,7 @@ namespace Web_Turismo_Triunvirato.DataAccess
             {
                 using (var command = connection.CreateCommand())
                 {
-                    command.CommandText = "CALL SetActivePromotionHotels(@p_id, @p_servicetype, @p_description, @p_whatsapp_Id, @p_destinationname, @p_hotelname, @p_imageurl, @p_ishotweek, @p_originalprice, @p_offerprice, @p_discountpercentage, @p_startdate, @p_enddate, @p_stars , @p_isactive, @p_typeexecuted)";
+                    command.CommandText = "CALL SetActivePromotionHotels(@p_id, @p_entidad , @p_servicetype, @p_description, @p_whatsapp_Id, @p_destinationname, @p_hotelname, @p_imageurl, @p_ishotweek, @p_originalprice, @p_offerprice, @p_discountpercentage, @p_startdate, @p_enddate, @p_stars , @p_isactive, @p_typeexecuted)";
 
                     command.Parameters.Add(new MySqlParameter("p_id", promotion.Id > 0 ? (object)promotion.Id : DBNull.Value));
                      // Agregar justo después de p_id (o donde corresponda en el SP)
@@ -301,7 +301,7 @@ namespace Web_Turismo_Triunvirato.DataAccess
                 using (var command = connection.CreateCommand())
                 {
                     // Definimos el llamado al SP de Buses
-                    command.CommandText = "CALL SetActivePromotionBuses(@p_id, @p_servicetype, @p_description, @p_whatsapp_id, @p_destinationname, @p_originname, @p_buscompanyname, @p_category, @p_imageurl, @p_ishotweek, @p_originalprice, @p_offerprice, @p_discountpercentage, @p_startdate, @p_enddate, @p_isactive, @p_typeexecuted)";
+                    command.CommandText = "CALL SetActivePromotionBuses(@p_id, @p_entidad, @p_servicetype, @p_description, @p_whatsapp_id, @p_destinationname, @p_originname, @p_buscompanyname, @p_category, @p_imageurl, @p_ishotweek, @p_originalprice, @p_offerprice, @p_discountpercentage, @p_startdate, @p_enddate, @p_isactive, @p_typeexecuted)";
 
                     // Agregamos los parámetros uno por uno (necesario para este enfoque)
                     command.Parameters.Add(new MySqlParameter("p_id", promotion.Id > 0 ? (object)promotion.Id : DBNull.Value));
@@ -390,7 +390,7 @@ namespace Web_Turismo_Triunvirato.DataAccess
             {
                 using (var command = connection.CreateCommand())
             {
-                command.CommandText = "CALL SetActivePromotionPackages(@p_id, @p_servicetype, @p_packagetype, @p_description, @p_whatsapp_id, @p_companyname, @p_destinationname, @p_originname, @p_imageurl, @p_ishotweek, @p_originalprice, @p_offerprice, @p_discountpercentage, @p_startdate, @p_enddate, @p_hotelname, @p_isactive, @p_typeexecuted)";
+                command.CommandText = "CALL SetActivePromotionPackages(@p_id, @p_entidad, @p_servicetype, @p_packagetype, @p_description, @p_whatsapp_id, @p_companyname, @p_destinationname, @p_originname, @p_imageurl, @p_ishotweek, @p_originalprice, @p_offerprice, @p_discountpercentage, @p_startdate, @p_enddate, @p_hotelname, @p_isactive, @p_typeexecuted)";
 
                 command.Parameters.Add(new MySqlParameter("p_id", promotion.Id > 0 ? (object)promotion.Id : DBNull.Value));
                                          // Agregar justo después de p_id (o donde corresponda en el SP)
