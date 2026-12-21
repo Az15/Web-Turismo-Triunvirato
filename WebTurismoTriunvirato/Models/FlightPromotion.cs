@@ -11,7 +11,7 @@ namespace Web_Turismo_Triunvirato.Models
     {
         [Key]
         public int Id { get; set; }
-        public int entidad { get; set; } = "3";
+        public int entidad { get; set; } = 3;
 
         [Display(Name = "Mensaje de Whatsapp")]
         [Required(ErrorMessage ="No se especifico un tipo de mensaje")]
