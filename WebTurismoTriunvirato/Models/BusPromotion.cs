@@ -13,7 +13,7 @@ namespace Web_Turismo_Triunvirato.Models
         [Key]
         public int Id { get; set; }
 
-        public int entidad { get; set; } = "2";
+        public int entidad { get; set; } = 2;
 
         public int Whatsapp_Id { get; set; } // El ID que agregaste
 
