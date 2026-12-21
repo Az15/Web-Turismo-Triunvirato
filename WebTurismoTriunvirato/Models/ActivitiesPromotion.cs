@@ -17,7 +17,7 @@ namespace Web_Turismo_Triunvirato.Models
         [Required]
         [Display(Name = "Tipo de servicio")]
         //public string ServiceType { get; set; } = "1";  
-        public int entidad { get; set; } = "1";
+        public int entidad { get; set; } = 1;
 
         [DisplayName("Mensaje de Whatsapp")]
         public int Whatsapp_Id { get; set; } // El ID que agregaste
